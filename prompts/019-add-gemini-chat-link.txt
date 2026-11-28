@@ -1,0 +1,24 @@
+Work inside: "C:\Users\jamal\OneDrive - Bar-Ilan University - Students\Desktop\NextMind-ex02"
+
+Add our public Gemini LLM chat link ("https://share.gemini.google/P61gh6SxKx7S") to the prompts documentation locally and push the update to GitHub:
+
+1. **Sync & Backup:**
+   - Run `git status` and `git pull --rebase origin main` so you are working on the latest repository state.
+   - Check `prompts/` (and `prompts_log.md` or `README.md` if present). Back up any file before modifying it into `backups/`.
+   - Save this exact prompt inside `prompts/` using the next available numbered filename.
+
+2. **Update Prompts Log with the Chat Link:**
+   - Add or update a clear section in the main prompts file inside `prompts/` (e.g., `prompts/README.md` or `prompts/prompts_log.md` — create `prompts/README.md` if only numbered prompt files exist in `prompts/`) containing:
+     - **Gemini Chat Link (For Instructor Review):** `https://share.gemini.google/P61gh6SxKx7S`
+     - Formatted markdown link: `[Gemini Planning & PRD Chat — Fuel&Go EX02](https://share.gemini.google/P61gh6SxKx7S)`
+     - List of all numbered prompt files saved in `prompts/`.
+   - If `README.md` at the project root already references the LLM chat or prompts log, update it with `https://share.gemini.google/P61gh6SxKx7S` as well without changing unrelated sections.
+
+3. **Commit & Push to GitHub:**
+   - Ensure `.gitignore` still excludes `agy-multi-agent-mesh/` and local build/cache files.
+   - Stage the updated file(s) in `prompts/` (and `README.md` if updated), the saved prompt, and any backup file.
+   - Commit with message: `docs: add Gemini LLM chat link (https://share.gemini.google/P61gh6SxKx7S) to prompts`
+   - Push to `https://github.com/jamalbasmala907-ship-it/NextMind_02.git` (`origin main`).
+
+4. **Report Back:**
+   - Print the exact paths of updated files, confirm `https://share.gemini.google/P61gh6SxKx7S` is present inside them, and show `git status` and the latest commit hash.

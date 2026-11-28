@@ -53,7 +53,7 @@ This repository contains the complete, deterministic **Assignment 02** LaTeX eng
 | **Verified Bibliography** | **27 / 27 IEEE references** (including RTL Hebrew statutory entries `[13]`–`[15]`, 0 missing glyphs) | [`bib/references.bib`](bib/references.bib) |
 | **Visuals & Diagrams** | **2 reproducible Python vector plots** + **6 TikZ vector architecture/flow diagrams** + cover art | [`scripts/plots/`](scripts/plots/), [`figures/`](figures/) |
 | **Independent QA** | **15 / 15 defects logged & closed (`0` open)** with 5-part Fixer/Detector incident records | [`qa/DEFECTS.md`](qa/DEFECTS.md), [`qa/incidents/`](qa/incidents/) |
-| **Prompt Provenance** | **20 verbatim prompts preserved** (`001`–`018` + `prompt_01`/`prompt_02`) | [`prompts/`](prompts/) |
+| **Prompt Provenance** | **21 verbatim prompts preserved** (`001`–`019` + `prompt_01`/`prompt_02`) & shared [Gemini Planning & PRD Chat — Fuel&Go EX02](https://share.gemini.google/P61gh6SxKx7S) | [`prompts/README.md`](prompts/README.md) |
 
 > **Epistemic Boundary Notice:** The Fuel&Go platform specified in `main.pdf` is a **Conceptual System Design**. No production software deployment, commercial operator agreements, or empirical field measurements are claimed. Every quantitative figure and target adheres to an explicit 4-category data provenance standard: `[Sourced Measurement]`, `[Calculation]`, `[Assumption]`, and `[Illustrative / Simulated Data]`.
 
@@ -206,8 +206,9 @@ NextMind-ex02/
 │   ├── LAUNCH_COMMANDS.md                # Multi-agent mesh launch & verification reference
 │   ├── CHECKPOINT_CH4_6_RECOVERY.md      # Ch. 4–6 verification recovery log
 │   └── previews/                         # High-res PNG previews rendered from main.pdf & figures/*.pdf
-├── prompts/                              # Verbatim Prompt Archive (Zero Fabrication Provenance)
-│   ├── 001-team-setup.txt ... 018-create-readme.txt
+├── prompts/                              # Verbatim Prompt Archive & Shared Gemini LLM Chat Reference
+│   ├── README.md                         # Prompt index & Gemini chat link (https://share.gemini.google/P61gh6SxKx7S)
+│   ├── 001-team-setup.txt ... 019-add-gemini-chat-link.txt
 │   ├── prompt_01_revise_prd.md           # Basmala Jamal — PRD v1.1.0 revision prompt
 │   └── prompt_02_targeted_prd_corrections.md # Basmala Jamal — PRD v1.2.0 correction prompt
 ├── backups/                              # Preserved Baseline Backups (PRD, PLAN, TODO)
@@ -329,7 +330,9 @@ Crucially, Chapter 8 ([`sections/sec08_verification_qa.tex`](sections/sec08_veri
 | **Phase 6 — Full 25-Page Report** (`main.pdf`, `nextmind-pdr.cls` v0.3.3) | `DEF-011`–`DEF-015` | **5 / 5 CLOSED** | [`qa/redteam/redteam_audit_main.md`](qa/redteam/redteam_audit_main.md), [`INC-DEF-011`](qa/incidents/INC-DEF-011.md)–[`015`](qa/incidents/INC-DEF-015.md) |
 | **Total Independent QA Tally** | **15 Logged** | **15 / 15 PASS (0 Open)** | [`qa/DEFECTS.md`](qa/DEFECTS.md), [`qa/defects.json`](qa/defects.json) |
 
-All 20 substantive human prompts driving setup, PRD revisions, planning, source verification, visual prototyping, drafting, full-report compilation, and this `README.md` are preserved verbatim in [`prompts/`](prompts/).
+All 21 substantive human prompts driving setup, PRD revisions, planning, source verification, visual prototyping, drafting, full-report compilation, and repository documentation are indexed in [`prompts/README.md`](prompts/README.md) and preserved verbatim in [`prompts/`](prompts/).
+
+- **Gemini Chat Link (For Instructor Review):** `https://share.gemini.google/P61gh6SxKx7S` — [Gemini Planning & PRD Chat — Fuel&Go EX02](https://share.gemini.google/P61gh6SxKx7S)
 
 ---
 
@@ -343,7 +346,7 @@ To uphold complete transparency, the table below distinguishes **verified comple
 - [x] **Custom LaTeX Class & Modular Report:** `nextmind-pdr.cls` (Working `v0.3.3`), `main.tex`, `front/*.tex`, `sections/sec01..09*.tex`, `back/appendices.tex` compiled cleanly to exact 25-page `main.pdf`.
 - [x] **Vector Diagrams & Reproducible Python Pipeline:** All 6 TikZ diagrams (`figures/*.tex`), cover artwork, and both Python vector scripts (`scripts/generate_figures.py` → `figures/fig2_1_market_context.pdf`, `figures/fig5_2_telemetry_sizing.pdf`).
 - [x] **Independent Phase 6 QA & Red-Team Audit:** All 25 pages audited and retested `PASS` by Detector (`15 / 15` defects closed, `0` open defects, 5-part incident records `INC-DEF-001`–`015`).
-- [x] **Repository Documentation & Visual Showcase:** Executive `README.md` with rendered high-res report previews (`docs/previews/*.png`) and 20 verbatim prompts archived in `prompts/`.
+- [x] **Repository Documentation & Visual Showcase:** Executive `README.md` with rendered high-res report previews (`docs/previews/*.png`), 21 verbatim prompts archived in `prompts/` (`prompts/README.md`), and shared [Gemini Planning & PRD Chat](https://share.gemini.google/P61gh6SxKx7S).
 - [x] **Git Hygiene:** `.gitignore` active and verified excluding `agy-multi-agent-mesh/`, `.mesh/`, secrets, and transient TeX artifacts.
 
 ### ⏳ In Progress / Pending Final Partner Sign-Off
