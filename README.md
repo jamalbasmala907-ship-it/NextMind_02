@@ -26,7 +26,7 @@
   <a href="#-visual-showcase--report-previews">Visual Showcase</a> &nbsp;•&nbsp;
   <a href="#-repository-architecture">Repository Architecture</a> &nbsp;•&nbsp;
   <a href="#-deliverables--ownership-matrix">Ownership Matrix</a> &nbsp;•&nbsp;
-  <a href="#-deterministic-build--reproduction-instructions">Build &amp; Reproduce</a> &nbsp;•&nbsp;
+  <a href="#-build--reproduction-instructions">Build &amp; Reproduce</a> &nbsp;•&nbsp;
   <a href="#-multi-agent-workflow--quality-assurance-summary">Multi-Agent QA</a> &nbsp;•&nbsp;
   <a href="#-project-status-completed-vs-in-progress">Project Status</a>
 </p>
@@ -41,7 +41,7 @@
 
 > **Discover Station / Charger → Verify Bay (QR/NFC + Geofence) → Pre-Authorize & Remote Unlock → Monitor Live Telemetry (Liters / kWh / kW / SoC) → Tokenized Contactless Settlement & Digital Receipt**
 
-This repository contains the complete, deterministic **Assignment 02** LaTeX engineering report (`main.tex` → [`main.pdf`](main.pdf)), built with our custom WCAG 2.2 AA–hardened document class ([`nextmind-pdr.cls`](nextmind-pdr.cls) `v0.3.3`), verified IEEE bibliography ([`bib/references.bib`](bib/references.bib)), reproducible Python vector plotting pipeline ([`scripts/generate_figures.py`](scripts/generate_figures.py)), TikZ vector system diagrams (`figures/`), multi-agent role skill definitions (`agents/` & `.agents/skills/`), verbatim prompt archive (`prompts/`), and independent Red-Team / defect-remediation evidence (`qa/`).
+This repository contains the working, reproducible **Assignment 02** LaTeX engineering report (`main.tex` → [`main.pdf`](main.pdf)), built with our custom WCAG 2.2 AA–hardened document class ([`nextmind-pdr.cls`](nextmind-pdr.cls) `v0.3.3`), verified IEEE bibliography ([`bib/references.bib`](bib/references.bib)), reproducible Python vector plotting pipeline ([`scripts/generate_figures.py`](scripts/generate_figures.py)), TikZ vector system diagrams (`figures/`), multi-agent role skill definitions (`agents/` & `.agents/skills/`), verbatim prompt archive (`prompts/`), and independent Red-Team / defect-remediation evidence (`qa/`).
 
 ### Key Deliverable Snapshot (Verified on Disk)
 
@@ -50,7 +50,7 @@ This repository contains the complete, deterministic **Assignment 02** LaTeX eng
 | **Compiled Report** | **Exactly 25 English pages** (`838,144 bytes`), 0 LaTeX/Biber errors, max overfull `\hbox` `1.60pt` | [`main.pdf`](main.pdf), [`qa/redteam/redteam_audit_main.md`](qa/redteam/redteam_audit_main.md) |
 | **Report Structure** | 3 Front Matter pages + 9 Modular Body Chapters + IEEE References + 2 Appendices | [`main.tex`](main.tex), [`front/`](front/), [`sections/`](sections/), [`back/`](back/) |
 | **Core Scope** | Unified ICE Fueling & EV Charging (`FR-01`–`FR-06b`, `NFR-01a`–`NFR-07b`) | [`PRD.md`](PRD.md), [`sections/sec03_requirements.tex`](sections/sec03_requirements.tex) |
-| **Verified Bibliography** | **27 / 27 IEEE references** (including RTL Hebrew statutory entries `[13]`–`[15]`, 0 missing glyphs) | [`bib/references.bib`](bib/references.bib) |
+| **Verified Bibliography** | **27 / 27 IEEE references** (including Hebrew-titled Israeli competitor sources `[13]`–`[15]`, 0 missing glyphs) | [`bib/references.bib`](bib/references.bib) |
 | **Visuals & Diagrams** | **2 reproducible Python vector plots** + **6 TikZ vector architecture/flow diagrams** + cover art | [`scripts/plots/`](scripts/plots/), [`figures/`](figures/) |
 | **Independent QA** | **15 / 15 defects logged & closed (`0` open)** with 5-part Fixer/Detector incident records | [`qa/DEFECTS.md`](qa/DEFECTS.md), [`qa/incidents/`](qa/incidents/) |
 | **Prompt Provenance** | **21 verbatim prompts preserved** (`001`–`019` + `prompt_01`/`prompt_02`) & shared [Gemini Planning & PRD Chat — Fuel&Go EX02](https://share.gemini.google/P61gh6SxKx7S) | [`prompts/README.md`](prompts/README.md) |
@@ -109,7 +109,7 @@ All previews below were rendered directly from the compiled 25-page [`main.pdf`]
   <tr>
     <td align="center" width="50%">
       <img src="docs/previews/report_p15_sequence.png" alt="Page 15: Six-Interface Protocol Matrix and Authorization Sequence Diagram" width="100%" /><br />
-      <sub><b>Page 15 — Protocol Matrix (Table 6) &amp; End-to-End Sequence (Fig. 5)</b> (<code>figures/sequence_auth_settlement.tex</code>): Separates Fuel&amp;Go-implemented interfaces (REST/WS, OCPI, IFSF/POS, Tokenized PSP) from external context domains (OCPP, ISO 15118).</sub>
+      <sub><b>Page 15 — Protocol Matrix (Table 6) &amp; End-to-End Sequence (Fig. 5)</b> (<code>figures/sequence_auth_settlement.tex</code>): Separates proposed Fuel&amp;Go core interfaces (REST/WS, OCPI, IFSF/POS, Tokenized PSP) from external context domains (OCPP, ISO 15118).</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/previews/report_p17_ux_flow.png" alt="Page 17: Dual-Energy Mobile UX Journey and WCAG 2.2 AA Controls" width="100%" /><br />
@@ -162,7 +162,7 @@ NextMind-ex02/
 ├── back/
 │   └── appendices.tex                    # Appendix A (Reproducibility Guide) & Appendix B (Provenance/Acronyms)
 ├── bib/
-│   └── references.bib                    # 27 verified IEEE bibliography entries (incl. RTL Hebrew statutes)
+│   └── references.bib                    # 27 verified IEEE bibliography entries (incl. Hebrew competitor sources)
 │
 ├── figures/                              # Vector Diagrams (TikZ), Generated Vector Plots & Brand Logo
 │   ├── fuelandgo_logo.png                # Official Fuel&Go droplet/nozzle brand mark
@@ -211,7 +211,7 @@ NextMind-ex02/
 │   ├── 001-team-setup.txt ... 019-add-gemini-chat-link.txt
 │   ├── prompt_01_revise_prd.md           # Basmala Jamal — PRD v1.1.0 revision prompt
 │   └── prompt_02_targeted_prd_corrections.md # Basmala Jamal — PRD v1.2.0 correction prompt
-├── backups/                              # Preserved Baseline Backups (PRD, PLAN, TODO)
+├── backups/                              # Preserved Baseline Backups (PRD, PLAN, TODO, README)
 └── materials/fuel-and-go/PRD.md          # Historical background PRD (Assignment 01 HTML presentation)
 ```
 
@@ -231,9 +231,9 @@ Per the active **Team NextMind Human Work Agreement** (`PRD.md` Sec. 4.1, `PLAN.
 
 ---
 
-## ⚙️ Deterministic Build & Reproduction Instructions
+## ⚙️ Build & Reproduction Instructions
 
-Both the Python figure pipeline and the 4-pass LuaLaTeX + Biber compilation are completely standalone and reproducible on Windows without any dependency on the excluded multi-agent utility.
+Both the Python figure pipeline and the 4-pass LuaLaTeX + Biber compilation run standalone on Windows from the versioned repository sources without requiring the excluded multi-agent utility.
 
 ### Prerequisites
 - **TeX Distribution:** MiKTeX or TeX Live with **LuaLaTeX (`LuaHBTeX`)** and **Biber** on `PATH` (verified locally with MiKTeX LuaHBTeX `1.24.0` + `biber`).
@@ -261,7 +261,7 @@ Expected output:
 ### Step 2 — Compile `main.tex` to `main.pdf` (4-Pass LuaLaTeX + Biber)
 
 ```powershell
-# Execute clean 4-pass deterministic build (resolves ToC, cross-refs, and IEEE Biber citations)
+# Execute clean 4-pass LuaLaTeX + Biber build (resolves ToC, cross-refs, and IEEE citations)
 lualatex -interaction=nonstopmode main.tex
 biber main
 lualatex -interaction=nonstopmode main.tex
@@ -272,7 +272,7 @@ lualatex -interaction=nonstopmode main.tex
 - Exit code `0` on all 4 passes
 - Exact **25 pages** (`main.pdf`)
 - `0` LaTeX errors, `0` Biber errors/warnings, `0` undefined references/citations (`??`, `[?]`)
-- `0` missing glyph warnings (including RTL Hebrew entries `[13]`–`[15]`) and max overfull `\hbox` ≤ `5pt` (verified at `1.60pt`)
+- `0` missing glyph warnings (including Hebrew-titled competitor sources `[13]`–`[15]`) and max overfull `\hbox` ≤ `5pt` (verified at `1.60pt`)
 
 ### Step 3 — Optional: Regenerate README Preview PNGs (`docs/previews/`)
 
@@ -291,12 +291,12 @@ pdftoppm -png -r 150 -f 1 -l 1 -singlefile main.pdf docs/previews/report_p01_cov
 
 ### 1. The 5-Role Single-Writer Multi-Agent Architecture
 
-To prevent concurrent edit conflicts and guarantee independent verification, Team NextMind structured production around five specialized agent roles defined in [`agents/team.json`](agents/team.json) and versioned across both `agents/<role>/SKILL.md` and `.agents/skills/<role>/SKILL.md`:
+To prevent concurrent edit conflicts and enforce independent verification, Team NextMind structured production around five specialized agent roles defined in [`agents/team.json`](agents/team.json) and versioned across both `agents/<role>/SKILL.md` and `.agents/skills/<role>/SKILL.md`:
 
 | Role | Skill Profile | Core Mandate | Write Boundary / Independence Rule |
 | :--- | :--- | :--- | :--- |
 | **1. Master** | [`agents/master/SKILL.md`](agents/master/SKILL.md) | Coordinates phases, dispatches tasks over `agymesh`, enforces single-writer locks & gates | Delegates only; never self-drafts report chapters or bypasses Detector defects |
-| **2. Research** | [`agents/research/SKILL.md`](agents/research/SKILL.md) | Surveys literature, verifies standards (OCPI, OCPP, ISO 15118, IFSF, PCI DSS, WCAG, PPL/GDPR), curates `bib/references.bib` & `data/` | Strict zero-fabrication; drafts technical content only under active Research lock |
+| **2. Research** | [`agents/research/SKILL.md`](agents/research/SKILL.md) | Surveys literature, verifies standards (OCPI, OCPP, ISO 15118, IFSF, PCI DSS, WCAG, PPL/GDPR), curates `bib/references.bib` & `data/` | Source-verification policy (no unverified citations or figures); drafts technical content only under active Research lock |
 | **3. Design** | [`agents/design/SKILL.md`](agents/design/SKILL.md) | Engineers `nextmind-pdr.cls`, modular LaTeX layout, TikZ vector diagrams, and reproducible Python plots | Enforces Rule of Reproducibility (styling fixes in `.cls`, not ad-hoc chapter hacks) |
 | **4. Detector** | [`agents/detector/SKILL.md`](agents/detector/SKILL.md) | Independent Red-Team & QA auditor across all QA families; logs defects & runs independent retests | **Strictly read-only** on production `.tex`/`.cls`/`.bib`/`.py` files; owns `qa/DEFECTS.md` & `qa/defects.json` |
 | **5. Fixer** | [`agents/fixer/SKILL.md`](agents/fixer/SKILL.md) | Performs root-cause remediation for Detector tickets and authors Sections 1–4 of 5-part incident records | Scoped edits only to defect-referenced files; cannot self-close defects without Detector retest |
@@ -325,8 +325,8 @@ Crucially, Chapter 8 ([`sections/sec08_verification_qa.tex`](sections/sec08_veri
 | QA Stage / Audited Artifact | Defects Logged | Outcome | Evidence Paths |
 | :--- | :---: | :---: | :--- |
 | **Phase 3 — Research & Bibliography** (`references.bib`, `RESEARCH_NOTES.md`, CSV) | `DEF-001`–`DEF-004` | **4 / 4 CLOSED** | [`qa/incidents/INC-DEF-001.md`](qa/incidents/INC-DEF-001.md)–[`004.md`](qa/incidents/INC-DEF-004.md) |
-| **Phase 5 — Visual Design Preview** (`visual_preview.pdf`) | `DEF-005` | **1 / 1 CLOSED** | [`qa/incidents/INC-DEF-005.md`](qa/incidents/INC-DEF-005.md) |
-| **Phase 4/5 — Chapters 1–3 Draft** (`draft_ch1_3.pdf` v1 & v2) | `DEF-006`–`DEF-010` | **5 / 5 CLOSED** | [`qa/redteam/audit_draft_ch1_3_v2.md`](qa/redteam/audit_draft_ch1_3_v2.md), [`INC-DEF-006`](qa/incidents/INC-DEF-006.md)–[`010`](qa/incidents/INC-DEF-010.md) |
+| **Phase 5 — Visual Design Preview** *(historical local-only `visual_preview.pdf`, not tracked)* | `DEF-005` | **1 / 1 CLOSED** | [`qa/incidents/INC-DEF-005.md`](qa/incidents/INC-DEF-005.md) |
+| **Phase 4/5 — Chapters 1–3 Draft** *(historical local-only `draft_ch1_3.pdf` v1 & v2, superseded)* | `DEF-006`–`DEF-010` | **5 / 5 CLOSED** | [`qa/redteam/audit_draft_ch1_3_v2.md`](qa/redteam/audit_draft_ch1_3_v2.md), [`INC-DEF-006`](qa/incidents/INC-DEF-006.md)–[`010`](qa/incidents/INC-DEF-010.md) |
 | **Phase 6 — Full 25-Page Report** (`main.pdf`, `nextmind-pdr.cls` v0.3.3) | `DEF-011`–`DEF-015` | **5 / 5 CLOSED** | [`qa/redteam/redteam_audit_main.md`](qa/redteam/redteam_audit_main.md), [`INC-DEF-011`](qa/incidents/INC-DEF-011.md)–[`015`](qa/incidents/INC-DEF-015.md) |
 | **Total Independent QA Tally** | **15 Logged** | **15 / 15 PASS (0 Open)** | [`qa/DEFECTS.md`](qa/DEFECTS.md), [`qa/defects.json`](qa/defects.json) |
 
@@ -338,7 +338,7 @@ All 21 substantive human prompts driving setup, PRD revisions, planning, source 
 
 ## 📋 Project Status: Completed vs. In Progress
 
-To uphold complete transparency, the table below distinguishes **verified completed deliverables on disk** from **governance, review, and submission items still in progress** (tracked in [`TODO.md`](TODO.md) and [`PLAN.md`](PLAN.md)):
+For transparency, the checklists below distinguish **verified deliverables on disk** from **governance, review, and submission items still in progress** (tracked in [`TODO.md`](TODO.md) and [`PLAN.md`](PLAN.md)):
 
 ### ✅ Completed & Verified on Disk
 - [x] **Governance Baselines:** `PRD.md` (`v1.2.0-draft`), `PLAN.md` (`v1.1.0`), `TODO.md`, and unmodified baseline backups in `backups/`.
@@ -358,5 +358,5 @@ To uphold complete transparency, the table below distinguishes **verified comple
 ---
 
 <div align="center">
-  <sub>Built with rigor and zero fabrication by <b>Team NextMind</b> — <b>Basmala Jamal</b> &amp; <b>Maria Mnasra</b> · Bar-Ilan University · Generative AI (875523402) · November 2026</sub>
+  <sub>Prepared with source verification and explicit provenance tagging by <b>Team NextMind</b> — <b>Basmala Jamal</b> &amp; <b>Maria Mnasra</b> · Bar-Ilan University · Generative AI (875523402) · November 2026</sub>
 </div>
